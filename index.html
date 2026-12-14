@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="თათული მიქაბერიძის ინტერაქციული პორტფოლიო — შვიდი უჯრა, შვიდი ამბავი.">
+  <title>თათული მიქაბერიძე — კლასობანა</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="intro" class="screen intro" aria-label="პორტფოლიოს შესავალი">
+      <div class="intro-inner">
+        <div class="intro-layout">
+          <div class="intro-copy">
+            <h1><img src="assets/title.png" alt="ვითამაშოთ კლასობანა ერთად!"></h1>
+            <p class="signature">თათული მიქაბერიძე</p>
+            <button class="paper-button start-button" id="start" type="button">დავიწყოთ თამაში <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="intro-drawing" aria-hidden="true">
+            <svg viewBox="0 0 380 440" class="sketch" role="presentation">
+              <defs>
+                <filter id="pen"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="47" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+              </defs>
+              <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)">
+                <path stroke-dasharray="4 11" d="M12 389 C 64 355, 38 276, 113 304 S 158 339, 175 277"/>
+                <path d="m156 290 20-15 4 22"/>
+                <g transform="translate(108 30) rotate(11 90 160)">
+                  <path d="M63 320 L122 322 L122 263 L62 264 Z M62 264 L122 263 L124 205 L61 204 Z M32 205 L153 204 L152 145 L32 146 Z M92 145 L91 205 M61 146 L61 88 L121 87 L123 145 M32 88 L153 87 L151 28 L32 30 Z M91 28 L92 88"/>
+                  <g fill="currentColor" stroke="none" font-size="29" font-family="cursive" text-anchor="middle">
+                    <text x="92" y="305">1</text><text x="92" y="245">2</text>
+                    <text x="62" y="185">3</text><text x="122" y="185">4</text>
+                    <text x="92" y="128">5</text><text x="62" y="70">6</text><text x="122" y="70">7</text>
+                  </g>
+                </g>
+                <path d="M305 68 l7-21 5 20 20 4-18 9 2 20-13-15-17 10 7-20-13-14 20 7Z"/>
+                <path d="M260 344 l5-13 5 13 14 5-13 4-5 14-5-14-13-5 12-4Z"/>
+                <path d="M44 112 l5-10 5 10 11 5-11 4-4 11-5-11-10-4 9-5Z" stroke-width="2"/>
+                <path d="M268 143 q10 -11 15 -6 q6 7 -10 21"/>
+              </g>
+              <path fill="#f2cd46" d="M57 350 q14-18 32-9 l13 15 -8 17 -30 0 -13-10Z" stroke="#2848c7" stroke-width="2" class="little-stone"/>
+              <path fill="#f2cd46" d="m309 48 6 18 21 5-18 10 3 16-13-12-15 8 6-18-12-13 17 5Z" opacity=".78"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="screen game" aria-label="კლასობანა" hidden>
+      <header class="game-header">
+        <button id="home" class="chalk-link" type="button"><span aria-hidden="true">←</span> შესავალი</button>
+        <span id="progress" class="game-progress" aria-live="polite">0 / 7</span>
+      </header>
+      <div class="game-body">
+        <div id="board" class="board">
+          <svg viewBox="0 0 360 555" id="hopscotch" aria-label="კლასობანას შვიდი უჯრა" role="group">
+            <defs>
+              <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".075" numOctaves="4" seed="4" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6"/>
+              </filter>
+              <filter id="chalkGrain" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="12" result="grain"/>
+                <feColorMatrix in="grain" type="saturate" values="0"/>
+                <feComposite in2="SourceGraphic" operator="in"/>
+                <feBlend in="SourceGraphic" mode="screen"/>
+              </filter>
+            </defs>
+            <g class="cells" id="cells">
+              <!-- Seven separate cells created in script.js; only visited cells may be reopened. -->
+            </g>
+            <g id="stone" transform="translate(180 527)" aria-hidden="true">
+              <ellipse class="stone-shadow" cx="0" cy="8" rx="17" ry="5" fill="#101010" opacity=".55"/>
+              <g id="stone-shape">
+                <path d="M-18 -1 Q-16 -10 -5 -13 L8 -12 L18 -2 L12 10 L-7 13 L-18 6Z" fill="#aaa9a2" stroke="#e6e1d6" stroke-width="1.1"/>
+                <path d="M-15 -2 L-4 -9 L9 -8 M10 -4 L15 1 M-11 7 L-1 9" stroke="#dedbd1" stroke-width="1" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="game-controls">
+          <button id="roll" class="paper-button roll-button" type="button">გააგორე ქვა <span aria-hidden="true">↗</span></button>
+          <p id="game-status" aria-live="polite" class="game-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="screen story" aria-label="პორტფოლიოს გვერდი" hidden>
+      <header class="story-header">
+        <button id="back-to-game" class="ink-link" type="button"><span aria-hidden="true">←</span> კლასობანაზე დაბრუნება</button>
+        <span id="story-number" class="story-number" aria-label="უჯრის ნომერი"></span>
+      </header>
+      <div id="story-content"></div>
+      <footer class="story-footer">
+        <button class="ink-link" id="story-return" type="button"><span aria-hidden="true">←</span> კლასობანაზე დაბრუნება</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="ფოტოს გადიდება">
+    <div class="viewer-bar">
+      <span id="image-count" aria-live="polite"></span>
+      <div class="viewer-actions">
+        <button type="button" id="zoom-image" aria-label="ფოტოს გადიდება">＋</button>
+        <button type="button" id="close-lightbox" aria-label="დახურვა">✕</button>
+      </div>
+    </div>
+    <div class="viewer-stage" id="viewer-stage">
+      <img id="viewer-image" alt="">
+    </div>
+    <div class="viewer-nav">
+      <button id="prev-image" aria-label="წინა ფოტო" type="button">←</button>
+      <button id="next-image" aria-label="შემდეგი ფოტო" type="button">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
